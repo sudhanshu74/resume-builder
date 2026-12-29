@@ -1,3 +1,4 @@
+
 const express = require("express");
 const { randomUUID } = require("node:crypto");
 
@@ -6,6 +7,26 @@ const PORT = process.env.PORT || 3000;
 
 const instanceId = randomUUID();
 const startedAt = new Date().toISOString();
+
+// Allow cross-origin requests from Saturn's frontend
+app.use((req, res, next) => {
+    const allowedOrigin = "https://saturn-music-app-v19z.vercel.app";
+
+    res.vary("Origin");
+
+    if (req.headers.origin === allowedOrigin) {
+        res.set("Access-Control-Allow-Origin", allowedOrigin);
+        res.set("Access-Control-Allow-Credentials", "true");
+        res.set("Access-Control-Allow-Methods", "GET, OPTIONS");
+        res.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+        if (req.method === "OPTIONS") {
+            return res.sendStatus(204);
+        }
+    }
+
+    next();
+});
 
 app.get("/", (req, res) => {
     res.send("Hostless Express server is running");
