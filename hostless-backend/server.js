@@ -2,6 +2,7 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const { randomUUID } = require("node:crypto");
+const path = require("node:path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,8 +25,15 @@ app.use((req, res, next) => {
     if (req.headers.origin === allowedOrigin) {
         res.set("Access-Control-Allow-Origin", allowedOrigin);
         res.set("Access-Control-Allow-Credentials", "true");
-        res.set("Access-Control-Allow-Methods", "GET, OPTIONS");
-        res.set("Access-Control-Allow-Headers", "Content-Type, Authorization");
+        res.set("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
+        res.set(
+            "Access-Control-Allow-Headers",
+            "Content-Type, Authorization, Range"
+        );
+        res.set(
+            "Access-Control-Expose-Headers",
+            "Content-Range, Accept-Ranges, Content-Length"
+        );
 
         if (req.method === "OPTIONS") {
             return res.sendStatus(204);
@@ -116,6 +124,19 @@ app.get("/health/database", (req, res) => {
         database: "hostless_test",
         readWrite: databaseTest.readWrite,
         cleanup: databaseTest.cleanup
+    });
+});
+
+// Test MP3 streaming and HTTP Range requests
+app.get("/audio/test", (req, res) => {
+    const audioPath = path.join(__dirname, "test-audio.mp3");
+
+    res.set("Content-Type", "audio/mpeg");
+    res.set("Cache-Control", "no-store");
+
+    res.sendFile(audioPath, {
+        acceptRanges: true,
+        cacheControl: false
     });
 });
 
