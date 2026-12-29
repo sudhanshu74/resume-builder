@@ -1,3 +1,4 @@
+
 {
   "name": "hostless-backend-test",
   "version": "1.0.0",
@@ -10,6 +11,8 @@
   },
   "dependencies": {
     "express": "^5.1.0",
-    "mongoose": "^9.6.3"
+    "mongoose": "^9.6.3",
+    "jsonwebtoken": "^9.0.2",
+    "cookie-parser": "^1.4.7"
   }
 }
