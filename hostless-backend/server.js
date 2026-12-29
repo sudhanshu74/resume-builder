@@ -129,7 +129,7 @@ app.get("/health/database", (req, res) => {
 
 // Test MP3 streaming and HTTP Range requests
 app.get("/audio/test", (req, res) => {
-    const audioPath = path.join(__dirname, "test-audio.mp3");
+    const audioPath = path.join(__dirname, "Ringtone.mp3");
 
     res.set("Content-Type", "audio/mpeg");
     res.set("Cache-Control", "no-store");
